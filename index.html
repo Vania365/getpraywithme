@@ -26,6 +26,9 @@ p{margin:0;text-align:center}
 ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
 li{background:#fff;border:1px solid #e3ded6;border-radius:14px;padding:12px 16px}
 li b{display:block}
+.st{margin:8px 0;padding-left:26px}
+.st li{background:none;border:0;border-radius:0;padding:2px 0}
+.st i{font-style:normal;font-weight:700;font-size:14px;color:#5b4f9a;margin-left:6px}
 .small{font-size:14px;color:#6b687a}
 footer{text-align:center;font-size:14px;color:#6b687a}
 footer a{color:inherit;display:inline-block;padding:6px}
@@ -38,12 +41,25 @@ footer a{color:inherit;display:inline-block;padding:6px}
   <a class="store" id="play" href="https://play.google.com/store/apps/details?id=com.quietprayers.daily">Get it on Google Play</a>
   <p class="small">Free to download. The story of Noah and daily prayers are free. More stories and prayers come with Plus, an optional paid subscription.</p>
   <ul>
-    <li><b>Noah, in about a minute</b>Painted pictures and a calm voice telling the story.</li>
+    <li><b>New: ten Bible stories</b>Painted films with a calm voice, about a minute each. Every one ends with a simple lesson and a prayer.
+      <ol class="st">
+        <li>Noah's first morning <i>Free</i></li>
+        <li>Gideon, afraid and called</li>
+        <li>David and the giant</li>
+        <li>Hannah's silent prayer</li>
+        <li>The father who ran</li>
+        <li>Jonah's second chance</li>
+        <li>Elijah under the tree</li>
+        <li>Ruth, the one who stayed</li>
+        <li>Daniel and the long night</li>
+        <li>Joseph forgives his brothers</li>
+      </ol>
+      <span class="small">The other nine are in Plus. The films need an internet connection.</span></li>
     <li><b>Short prayers</b>Morning, evening, and whenever you need one.</li>
     <li><b>Large, clear text</b>Easy to read, with no ads.</li>
   </ul>
-  <a class="other" href="https://apps.apple.com/app/id6829239767">On an iPhone? Get it on the App Store</a>
-  <p class="small">Pictures and voice are made with AI.</p>
+  <a class="other" id="ios" href="https://apps.apple.com/app/id6829239767">On an iPhone? Get it on the App Store</a>
+  <p class="small" id="made">Pictures and voice are made with AI.</p>
   <footer><a href="privacy.html">Privacy</a> <a href="support.html">Support</a> <a href="mailto:hello@getpraywithme.com">Contact</a><br>&copy; 2026 Pray with Me</footer>
 </main>
 <script>
@@ -54,6 +70,14 @@ footer a{color:inherit;display:inline-block;padding:6px}
   var a = document.getElementById("play");
   if (known !== "none") {
     a.href += "&referrer=" + encodeURIComponent("utm_source=facebook&utm_medium=paid&utm_campaign=android_test&utm_content=" + known);
+  }
+  // On an iPhone or iPad the big button is the App Store one.
+  var ios = document.getElementById("ios");
+  if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+    a.parentNode.insertBefore(ios, a);
+    ios.className = "store"; ios.textContent = "Download on the App Store";
+    a.className = "other"; a.textContent = "On Android? Get it on Google Play";
+    ios.parentNode.insertBefore(a, document.getElementById("made"));
   }
   window.goatcounter = { path: "/start-" + known };
   a.addEventListener("click", function(){
