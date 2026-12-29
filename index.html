@@ -78,6 +78,10 @@ footer a{color:inherit;display:inline-block;padding:6px}
     ios.className = "store"; ios.textContent = "Download on the App Store";
     a.className = "other"; a.textContent = "On Android? Get it on Google Play";
     ios.parentNode.insertBefore(a, document.getElementById("made"));
+  } else if (!/Android/i.test(navigator.userAgent)) {
+    // On a computer both stores get a big button.
+    a.parentNode.insertBefore(ios, a);
+    ios.className = "store"; ios.textContent = "Download on the App Store";
   }
   window.goatcounter = { path: "/start-" + known };
   a.addEventListener("click", function(){
